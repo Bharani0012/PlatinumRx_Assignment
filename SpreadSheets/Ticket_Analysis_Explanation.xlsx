@@ -1,0 +1,33 @@
+Question.1 - populate 'ticket_created_at' column in feedbacks table with 'created_at' column of corresponding  ticket 
+
+
+Explanation:
+Since the 'created_at' column in the ticket sheet is located to the left of the 'cms_id' column, 
+VLOOKUP cannot be used (because VLOOKUP only looks to the right). Therefore, I used the more flexible 
+INDEX–MATCH combination, which allows backward/left lookups.
+
+Formula used:
+=INDEX(ticket!B:B, MATCH(A2, ticket!E:E, 0))
+
+This formula finds the row where the cms_id from the feedbacks sheet appears in the ticket sheet 
+(column E), and then returns the corresponding created_at value from column B.
+
+
+Question.2 -  fetch outlet-wise count of tickets created AND closed in - 
+a. the same day 
+b. same hour of the same day 
+
+
+A. the same day
+
+to check the ticket was created and closed on same day
+
+Formula used(f2):
+=IF(INT(B2)=INT(C2), "YES", "NO")
+
+B. same hour of the same day
+
+to check the ticket was created and closed on same day, same hour
+
+Formula used(g2):
+=IF(AND(INT(B2)=INT(C2), HOUR(B2)=HOUR(C2)), "YES", "NO")
